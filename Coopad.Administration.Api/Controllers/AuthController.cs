@@ -1,5 +1,4 @@
-﻿using Coopad.Administration.Api.Authorization;
-using Coopad.Administration.Api.Configuration;
+﻿using Coopad.Administration.Api.Configuration;
 using Coopad.Administration.Api.Constants;
 using Coopad.Administration.Api.DTOs.Requests;
 using Coopad.Administration.Api.DTOs.Responses;

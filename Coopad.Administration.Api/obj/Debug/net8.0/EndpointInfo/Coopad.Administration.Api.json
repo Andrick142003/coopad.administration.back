@@ -415,6 +415,43 @@
         }
       }
     },
+    "/api/Provisions": {
+      "get": {
+        "tags": [
+          "Provisions"
+        ],
+        "parameters": [
+          {
+            "name": "c2_1",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "c2_2",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "tipo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/sorteo/numeros": {
       "get": {
         "tags": [

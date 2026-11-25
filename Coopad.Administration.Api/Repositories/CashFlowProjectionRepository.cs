@@ -140,10 +140,26 @@ namespace Coopad.Administration.Api.Repositories
             decimal proyeccion_prestamos_externos,
             decimal proyeccion_activacion_inversiones,
             decimal proyeccion_pagos_credito,
+
+            decimal proyeccion_recuperacion_cartera,
+            decimal proyeccion_proveedores,
+            decimal proyeccion_cancelacion_pf,
+            decimal proyeccion_cancelacion_aporte_socios,
+            decimal proyeccion_colocacion_creditos,
+
             decimal saldo_cancelacion_inversiones,
             decimal saldo_prestamos_externos,
             decimal saldo_activacion_inversiones,
             decimal saldo_pagos_credito,
+
+
+
+            decimal saldo_recuperacion_cartera,
+            decimal saldo_proveedores,
+            decimal saldo_cancelacion_pf,
+            decimal saldo_cancelacion_aporte_socios,
+            decimal saldo_colocacion_creditos,
+
             string tipo,
             string fecha_inicio,
             string fecha_fin)
@@ -161,7 +177,7 @@ namespace Coopad.Administration.Api.Repositories
             command.CommandText = "cob_credito_his..sp_flujo_caja_consolidado";
             command.CommandType = CommandType.StoredProcedure;
 
-
+                
             command.Parameters.Add(new AseParameter("@i_tipo", tipo));
             command.Parameters.Add(new AseParameter("@i_planificado_dp", proyeccion_dp));
             command.Parameters.Add(new AseParameter("@i_planificado_pf", proyeccion_pf));
@@ -174,12 +190,24 @@ namespace Coopad.Administration.Api.Repositories
             command.Parameters.Add(new AseParameter("@i_planificado_ai", proyeccion_activacion_inversiones));
             command.Parameters.Add(new AseParameter("@i_planificado_pc", proyeccion_pagos_credito));
 
+            command.Parameters.Add(new AseParameter("@i_planificado_rc", proyeccion_recuperacion_cartera));
+            command.Parameters.Add(new AseParameter("@i_planificado_pr", proyeccion_proveedores));
+            command.Parameters.Add(new AseParameter("@i_planificado_pp", proyeccion_cancelacion_pf));
+            command.Parameters.Add(new AseParameter("@i_planificado_pcp", proyeccion_cancelacion_aporte_socios));
+            command.Parameters.Add(new AseParameter("@i_planificado_pcc", proyeccion_colocacion_creditos));  
+
 
             command.Parameters.Add(new AseParameter("@i_saldo_ci", saldo_cancelacion_inversiones));
             command.Parameters.Add(new AseParameter("@i_saldo_pe", saldo_prestamos_externos));
             command.Parameters.Add(new AseParameter("@i_saldo_ai", saldo_activacion_inversiones));
             command.Parameters.Add(new AseParameter("@i_saldo_pc", saldo_pagos_credito));
 
+
+            command.Parameters.Add(new AseParameter("@i_saldo_rc", saldo_recuperacion_cartera));
+            command.Parameters.Add(new AseParameter("@i_saldo_pr", saldo_proveedores));
+            command.Parameters.Add(new AseParameter("@i_saldo_pp", saldo_cancelacion_pf));
+            command.Parameters.Add(new AseParameter("@i_saldo_pcp", saldo_cancelacion_aporte_socios));
+            command.Parameters.Add(new AseParameter("@i_saldo_pcc", saldo_colocacion_creditos));
 
 
             command.Parameters.Add(new AseParameter("@i_fecha_ini", fecha_inicio));

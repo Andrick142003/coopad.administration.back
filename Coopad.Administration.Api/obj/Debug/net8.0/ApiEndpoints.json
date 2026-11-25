@@ -259,6 +259,32 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Coopad.Administration.Api.Controllers.ProvisionsController",
+    "Method": "getProvisions",
+    "RelativePath": "api/Provisions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "c2_1",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "c2_2",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "tipo",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Coopad.Administration.Api.Controllers.SorteoController",
     "Method": "ObtenerNumeros",
     "RelativePath": "api/sorteo/numeros",

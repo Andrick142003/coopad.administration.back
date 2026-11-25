@@ -227,28 +227,54 @@ namespace Coopad.Administration.Api.Services
             decimal proyeccion_prestamos_externos,
             decimal proyeccion_activacion_inversiones,
             decimal proyeccion_pagos_credito,
+            decimal proyeccion_recuperacion_cartera,
+            decimal proyecciones_proveedores,
+            decimal proyecciones_cancelacion_pf,
+            decimal proyeccion_cancelacion_aporte_socios,
+            decimal proyeccion_colocacion_creditos,
+
             decimal saldo_cancelacion_inversiones,
             decimal saldo_prestamos_externos,
             decimal saldo_activacion_inversiones,
             decimal saldo_pagos_credito,
+
+            decimal saldo_recuperacion_cartera,
+            decimal saldo_proveedores,
+            decimal saldo_cancelacion_pf,
+            decimal saldo_cancelacion_aporte_socios,
+            decimal saldo_colocacion_creditos,
+
+
             string tipo,
             string fecha_inicio,
             string fecha_fin)
         {
             var cashFlowValues = await _repository.GetCashFlowValuesSP(
-                proyeccion_dp, 
-                proyeccion_pf, 
-                proyeccion_spi, 
-                proyeccion_socios, 
+                proyeccion_dp,
+                proyeccion_pf,
+                proyeccion_spi,
+                proyeccion_socios,
                 proyeccion_pa,
                 proyeccion_cancelacion_inversiones,
                 proyeccion_prestamos_externos,
                 proyeccion_activacion_inversiones,
                 proyeccion_pagos_credito,
+                proyeccion_recuperacion_cartera,
+                proyecciones_proveedores,
+                proyecciones_cancelacion_pf,
+                proyeccion_cancelacion_aporte_socios,
+                proyeccion_colocacion_creditos,
+
                 saldo_cancelacion_inversiones,
                 saldo_prestamos_externos,
                 saldo_activacion_inversiones,
                 saldo_pagos_credito,
+                saldo_recuperacion_cartera,
+                saldo_proveedores,
+                saldo_cancelacion_pf,
+                saldo_cancelacion_aporte_socios,
+                saldo_colocacion_creditos,
+
                 tipo, 
                 fecha_inicio, 
                 fecha_fin);

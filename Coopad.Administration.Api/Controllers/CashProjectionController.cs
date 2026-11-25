@@ -122,6 +122,23 @@ namespace Coopad.Administration.Api.Controllers
             var pagos_credito = projections
                 .FirstOrDefault(x => x.TipoSaldo == "pagos_credito");
 
+            var recuperacion_cartera = projections
+                .FirstOrDefault(x => x.TipoSaldo == "recuperacion_cartera");
+
+            var proveedores = projections
+                .FirstOrDefault(x => x.TipoSaldo == "pago_proveedores");
+
+
+            var cancelacion_pf = projections
+                .FirstOrDefault(x => x.TipoSaldo == "cancelacion_pf");
+
+
+            var cancelacion_aporte_socios = projections
+                .FirstOrDefault(x => x.TipoSaldo == "cancelacion_aporte_socios");
+
+
+            var colocacion_creditos = projections
+                .FirstOrDefault(x => x.TipoSaldo == "colocacion_creditos");
 
 
 
@@ -136,13 +153,22 @@ namespace Coopad.Administration.Api.Controllers
             var proyeccion_prestamos_externos = prestamos_externos?.Proyeccion ?? 0;
             var proyeccion_activasion_inversiones = activacion_inversiones?.Proyeccion ?? 0;
             var proyeccion_pagos_credito = pagos_credito?.Proyeccion ?? 0;
-
+            var proyeccion_recuperacion_cartera = recuperacion_cartera?.Proyeccion ?? 0;
+            var proyeccion_proveedores = proveedores?.Proyeccion ?? 0;
+            var proyeccion_cancelacion_pf = cancelacion_pf?.Proyeccion ?? 0;
+            var proyeccion_cancelacion_aporte_socios = cancelacion_aporte_socios?.Proyeccion ?? 0;
+            var proyeccion_colocacion_creditos = colocacion_creditos?.Proyeccion ?? 0;
 
 
             var saldo_cancelacion_inversiones = cancelacion_inversiones?.SaldoActual ?? 0;
             var saldo_prestamos_externos = prestamos_externos?.SaldoActual ?? 0;
             var saldo_activasion_inversiones = activacion_inversiones?.SaldoActual ?? 0;
             var saldo_pagos_credito = pagos_credito?.SaldoActual ?? 0;
+            var saldo_recuperacion_cartera = recuperacion_cartera?.SaldoActual ?? 0;
+            var saldo_proveedores = proveedores?.SaldoActual ?? 0;
+            var saldo_cancelacion_pf = cancelacion_pf?.SaldoActual ?? 0;
+            var saldo_cancelacion_aporte_socios = cancelacion_aporte_socios?.SaldoActual ?? 0;
+            var saldo_colocacion_creditos = colocacion_creditos?.SaldoActual ?? 0;
 
 
 
@@ -163,10 +189,21 @@ namespace Coopad.Administration.Api.Controllers
                 proyeccion_prestamos_externos,
                 proyeccion_activasion_inversiones,
                 proyeccion_pagos_credito,
+                proyeccion_recuperacion_cartera,
+                proyeccion_proveedores,
+                proyeccion_cancelacion_pf,
+                proyeccion_cancelacion_aporte_socios,
+                proyeccion_colocacion_creditos,
                 saldo_cancelacion_inversiones,
                 saldo_prestamos_externos,
                 saldo_activasion_inversiones,
                 saldo_pagos_credito,
+                saldo_recuperacion_cartera,
+                saldo_proveedores,
+                saldo_cancelacion_pf,
+                saldo_cancelacion_aporte_socios,
+                saldo_colocacion_creditos,
+
                 tipo,
                 fecha_inicio,
                 fecha_fin
