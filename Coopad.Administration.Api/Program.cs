@@ -51,7 +51,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("Frontend", policy =>
     {
         policy
-            .WithOrigins("http://150.150.10.120:8086")
+            .WithOrigins("http://192.168.100.188:5173")
             //150.150.10.120:8086
             //192.168.100.188:5173
             .AllowAnyHeader()

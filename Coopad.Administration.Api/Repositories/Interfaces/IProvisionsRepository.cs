@@ -7,5 +7,8 @@ namespace Coopad.Administration.Api.Repositories.Interfaces
 
         Task<List<Provisions>> getProvisions(string c2_1, string c2_2, string tipo);
 
+
+        Task<List<ReporteCarteraLínea>> getCarteraLinea();
+
     }
 }

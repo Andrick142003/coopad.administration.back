@@ -45,6 +45,32 @@ namespace Coopad.Administration.Api.Repositories
                 .ToListAsync(cancellationToken);
         }
 
+
+
+        public async Task<List<CashFlowProjection>> GetAllAsyncNDTipo(
+           int anio,
+           int mes,
+           int semana,
+
+           CancellationToken cancellationToken = default)
+        {
+            return await _context.CashFlowProjections
+                .AsNoTracking()
+                .Where(x =>
+                    x.Anio == anio &&
+                    x.Mes == mes &&
+                    x.Semana == semana
+                   )
+
+                .OrderBy(x => x.Semana)
+                .ToListAsync(cancellationToken);
+        }
+
+
+
+
+
+
         public async Task<CashFlowProjection?> GetByIdAsync(
             int id,
             CancellationToken cancellationToken = default)
@@ -130,111 +156,101 @@ namespace Coopad.Administration.Api.Repositories
 
 
 
-        public  async Task<List<CashFlowValues>> GetCashFlowValuesSP(
-            decimal proyeccion_dp, 
-            decimal proyeccion_pf, 
-            decimal proyeccion_spi, 
-            decimal proyeccion_socios, 
-            decimal proyeccion_pa,
-            decimal proyeccion_cancelacion_inversiones,
-            decimal proyeccion_prestamos_externos,
-            decimal proyeccion_activacion_inversiones,
-            decimal proyeccion_pagos_credito,
 
-            decimal proyeccion_recuperacion_cartera,
-            decimal proyeccion_proveedores,
-            decimal proyeccion_cancelacion_pf,
-            decimal proyeccion_cancelacion_aporte_socios,
-            decimal proyeccion_colocacion_creditos,
-
-            decimal saldo_cancelacion_inversiones,
-            decimal saldo_prestamos_externos,
-            decimal saldo_activacion_inversiones,
-            decimal saldo_pagos_credito,
-
-
-
-            decimal saldo_recuperacion_cartera,
-            decimal saldo_proveedores,
-            decimal saldo_cancelacion_pf,
-            decimal saldo_cancelacion_aporte_socios,
-            decimal saldo_colocacion_creditos,
-
-            string tipo,
-            string fecha_inicio,
-            string fecha_fin)
+        private static AseParameter Money(string name, decimal? value)
         {
+            return new AseParameter(name, AseDbType.Money)
+            {
+                Value = value.HasValue ? value.Value : DBNull.Value
+            };
+        }
 
-
+        public async Task<List<CashFlowValues>> GetCashFlowValuesSP(CashFlowRequestDto request)
+        {
             var result = new List<CashFlowValues>();
 
             using var connection = _connectionFactory.CreateConnection();
-            connection.Open();
+            await connection.OpenAsync();
 
             using var command = connection.CreateCommand();
-
-
             command.CommandText = "cob_credito_his..sp_flujo_caja_consolidado";
             command.CommandType = CommandType.StoredProcedure;
 
-                
-            command.Parameters.Add(new AseParameter("@i_tipo", tipo));
-            command.Parameters.Add(new AseParameter("@i_planificado_dp", proyeccion_dp));
-            command.Parameters.Add(new AseParameter("@i_planificado_pf", proyeccion_pf));
-            command.Parameters.Add(new AseParameter("@i_planificado_spi", proyeccion_spi));
-            command.Parameters.Add(new AseParameter("@i_planificado_socios", proyeccion_socios));
-            command.Parameters.Add(new AseParameter("@i_planificado_pa", proyeccion_pa));
+            command.Parameters.Add(new AseParameter("@i_tipo", AseDbType.VarChar) { Value = request.Tipo });
 
-            command.Parameters.Add(new AseParameter("@i_planificado_ci", proyeccion_cancelacion_inversiones));
-            command.Parameters.Add(new AseParameter("@i_planificado_pe", proyeccion_prestamos_externos));
-            command.Parameters.Add(new AseParameter("@i_planificado_ai", proyeccion_activacion_inversiones));
-            command.Parameters.Add(new AseParameter("@i_planificado_pc", proyeccion_pagos_credito));
+            // ---------- PLANIFICADO INGRESOS ----------
+            command.Parameters.Add(Money("@i_planificado_dp", request.ProyeccionDp));
+            command.Parameters.Add(Money("@i_planificado_pf", request.ProyeccionPf));
+            command.Parameters.Add(Money("@i_planificado_spi", request.ProyeccionSpi));
+            command.Parameters.Add(Money("@i_planificado_socios", request.ProyeccionSocios));
+            command.Parameters.Add(Money("@i_planificado_pa", request.ProyeccionPa));
+            command.Parameters.Add(Money("@i_planificado_ci", request.ProyeccionCancelacionInversiones));
+            command.Parameters.Add(Money("@i_planificado_pe", request.ProyeccionPrestamosExternos));
+            command.Parameters.Add(Money("@i_planificado_rc", request.ProyeccionRecuperacionCartera));
 
-            command.Parameters.Add(new AseParameter("@i_planificado_rc", proyeccion_recuperacion_cartera));
-            command.Parameters.Add(new AseParameter("@i_planificado_pr", proyeccion_proveedores));
-            command.Parameters.Add(new AseParameter("@i_planificado_pp", proyeccion_cancelacion_pf));
-            command.Parameters.Add(new AseParameter("@i_planificado_pcp", proyeccion_cancelacion_aporte_socios));
-            command.Parameters.Add(new AseParameter("@i_planificado_pcc", proyeccion_colocacion_creditos));  
+            // ---------- PLANIFICADO EGRESOS ----------
+            command.Parameters.Add(Money("@i_planificado_dp_eg", request.ProyeccionDpEgreso));
+            command.Parameters.Add(Money("@i_planificado_spi_eg", request.ProyeccionSpiEgreso));
+            command.Parameters.Add(Money("@i_planificado_ai", request.ProyeccionActivacionInversiones));
+            command.Parameters.Add(Money("@i_planificado_pc", request.ProyeccionPagosCredito));
+            command.Parameters.Add(Money("@i_planificado_pr", request.ProyeccionProveedores));
+            command.Parameters.Add(Money("@i_planificado_pp", request.ProyeccionCancelacionPf));
+            command.Parameters.Add(Money("@i_planificado_pcp", request.ProyeccionCancelacionAporteSocios));
+            command.Parameters.Add(Money("@i_planificado_pcc", request.ProyeccionColocacionCreditos));
+
+            // ---------- VALORES MANUALES ----------
+            command.Parameters.Add(Money("@i_saldo_ci", request.SaldoCancelacionInversiones));
+            command.Parameters.Add(Money("@i_saldo_pe", request.SaldoPrestamosExternos));
+            command.Parameters.Add(Money("@i_saldo_rc", request.SaldoRecuperacionCartera));
+            command.Parameters.Add(Money("@i_saldo_ai", request.SaldoActivacionInversiones));
+            command.Parameters.Add(Money("@i_saldo_pc", request.SaldoPagosCredito));
+            command.Parameters.Add(Money("@i_saldo_pr", request.SaldoProveedores));
+            command.Parameters.Add(Money("@i_saldo_pp", request.SaldoCancelacionPf));
+            command.Parameters.Add(Money("@i_saldo_pcp", request.SaldoCancelacionAporteSocios));
+            command.Parameters.Add(Money("@i_saldo_pcc", request.SaldoColocacionCreditos));
+
+            // ---------- SALDO INICIAL INGRESOS ----------
+            command.Parameters.Add(Money("@i_saldo_inicial_dp", request.SaldoInicialDp));
+            command.Parameters.Add(Money("@i_saldo_inicial_pf", request.SaldoInicialPf));
+            command.Parameters.Add(Money("@i_saldo_inicial_spi", request.SaldoInicialSpi));
+            command.Parameters.Add(Money("@i_saldo_inicial_socios", request.SaldoInicialSocios));
+            command.Parameters.Add(Money("@i_saldo_inicial_pa", request.SaldoInicialPa));
+            command.Parameters.Add(Money("@i_saldo_inicial_ci", request.SaldoInicialCancelacionInversiones));
+            command.Parameters.Add(Money("@i_saldo_inicial_pe", request.SaldoInicialPrestamosExternos));
+            command.Parameters.Add(Money("@i_saldo_inicial_rc", request.SaldoInicialRecuperacionCartera));
+
+            // ---------- SALDO INICIAL EGRESOS ----------
+            command.Parameters.Add(Money("@i_saldo_inicial_dp_eg", request.SaldoInicialDpEgreso));
+            command.Parameters.Add(Money("@i_saldo_inicial_spi_eg", request.SaldoInicialSpiEgreso));
+            command.Parameters.Add(Money("@i_saldo_inicial_ai", request.SaldoInicialActivacionInversiones));
+            command.Parameters.Add(Money("@i_saldo_inicial_pc", request.SaldoInicialPagosCredito));
+            command.Parameters.Add(Money("@i_saldo_inicial_pr", request.SaldoInicialProveedores));
+            command.Parameters.Add(Money("@i_saldo_inicial_pp", request.SaldoInicialCancelacionPf));
+            command.Parameters.Add(Money("@i_saldo_inicial_pcp", request.SaldoInicialCancelacionAporteSocios));
+            command.Parameters.Add(Money("@i_saldo_inicial_pcc", request.SaldoInicialColocacionCreditos));
 
 
-            command.Parameters.Add(new AseParameter("@i_saldo_ci", saldo_cancelacion_inversiones));
-            command.Parameters.Add(new AseParameter("@i_saldo_pe", saldo_prestamos_externos));
-            command.Parameters.Add(new AseParameter("@i_saldo_ai", saldo_activacion_inversiones));
-            command.Parameters.Add(new AseParameter("@i_saldo_pc", saldo_pagos_credito));
+            command.Parameters.Add(new AseParameter("@i_fecha_ini", request.FechaInicio));
+            command.Parameters.Add(new AseParameter("@i_fecha_fin", request.FechaFin));
 
+            using var reader = await command.ExecuteReaderAsync();
 
-            command.Parameters.Add(new AseParameter("@i_saldo_rc", saldo_recuperacion_cartera));
-            command.Parameters.Add(new AseParameter("@i_saldo_pr", saldo_proveedores));
-            command.Parameters.Add(new AseParameter("@i_saldo_pp", saldo_cancelacion_pf));
-            command.Parameters.Add(new AseParameter("@i_saldo_pcp", saldo_cancelacion_aporte_socios));
-            command.Parameters.Add(new AseParameter("@i_saldo_pcc", saldo_colocacion_creditos));
-
-
-            command.Parameters.Add(new AseParameter("@i_fecha_ini", fecha_inicio));
-            command.Parameters.Add(new AseParameter("@i_fecha_fin", fecha_fin));
-
-            using var reader = command.ExecuteReader();
-
-            while (reader.Read()) {
-                var item = new CashFlowValues
+            while (await reader.ReadAsync())
+            {
+                result.Add(new CashFlowValues
                 {
-
-                    codigo = reader["codigo"] is null ? 0 : Convert.ToInt32(reader["codigo"]),
+                    tipo = reader["tipo"]?.ToString()?.Trim() ?? "",
+                    codigo = reader["codigo"] is DBNull ? 0 : Convert.ToInt32(reader["codigo"]),
                     descripcion = reader["descripcion"]?.ToString()?.Trim() ?? "",
-                    proyectado = reader["proyectado"] is null ? 0 : Convert.ToDecimal(reader["proyectado"]),
-                    valor = reader["valor"] is null ? 0 : Convert.ToDecimal(reader["valor"]),
-                    variacion = reader["variacion"] is null ? 0 : Convert.ToDecimal(reader["variacion"]),
-                    variacionPorcentual = reader["variacion_porcentual"] is null ? 0 : Convert.ToDecimal(reader["variacion_porcentual"])
-
-                };
-
-                result.Add(item);
-
+                    saldoInicial = reader["saldoInicial"] is DBNull ? 0 : Convert.ToDecimal(reader["saldoInicial"]),
+                    proyectado = reader["proyectado"] is DBNull ? 0 : Convert.ToDecimal(reader["proyectado"]),
+                    valor = reader["valor"] is DBNull ? 0 : Convert.ToDecimal(reader["valor"]),
+                    variacion = reader["variacion"] is DBNull ? 0 : Convert.ToDecimal(reader["variacion"]),
+                    variacionPorcentual = reader["variacion_porcentual"] is DBNull ? 0 : Convert.ToDecimal(reader["variacion_porcentual"])
+                });
             }
 
-
-           return result;
-
+            return result;
         }
 
 

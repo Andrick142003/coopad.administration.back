@@ -193,6 +193,10 @@ namespace Coopad.Administration.Api.Data
                     .HasMaxLength(20)
                     .IsRequired();
 
+                entity.Property(x => x.SaldoInicial)
+                .HasColumnType("decimal(18,2)")
+                .IsRequired();
+
                 entity.Property(x => x.Proyeccion)
                     .HasColumnType("decimal(18,2)")
                     .IsRequired();
@@ -200,7 +204,7 @@ namespace Coopad.Administration.Api.Data
 
                 entity.Property(x => x.SaldoActual)
                     .HasColumnType("decimal(18,2)");
-                    
+
 
                 entity.Property(x => x.CreatedAt)
                     .HasDefaultValueSql("SYSDATETIME()")

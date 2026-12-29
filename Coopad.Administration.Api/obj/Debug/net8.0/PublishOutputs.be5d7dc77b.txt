@@ -7,6 +7,11 @@ C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administr
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\AdoNetCore.AseClient.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Azure.Core.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Azure.Identity.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\ClosedXML.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\ClosedXML.Parser.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\DocumentFormat.OpenXml.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\DocumentFormat.OpenXml.Framework.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\ExcelNumberFormat.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Microsoft.Data.SqlClient.dll
@@ -31,6 +36,8 @@ C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administr
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Microsoft.OpenApi.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Microsoft.SqlServer.Server.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Microsoft.Win32.SystemEvents.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\RBush.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\SixLabors.Fonts.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\Swashbuckle.AspNetCore.SwaggerUI.dll
@@ -39,6 +46,7 @@ C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administr
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\System.DirectoryServices.Protocols.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\System.Drawing.Common.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\System.IO.Packaging.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\System.Memory.Data.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\System.Runtime.Caching.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\PubTmp\Out\System.Security.Cryptography.ProtectedData.dll

@@ -14,13 +14,15 @@ namespace Coopad.Administration.Api.Repositories
 
         private readonly IAseConnectionFactory _connectionFactory;
 
-        public ProvisionsRepository(IAseConnectionFactory connectionFactory) { 
-        
-        _connectionFactory = connectionFactory;
+        public ProvisionsRepository(IAseConnectionFactory connectionFactory)
+        {
+
+            _connectionFactory = connectionFactory;
         }
 
 
-        public async Task<List<Provisions>> getProvisions(string c2_1, string c2_2, string tipo){
+        public async Task<List<Provisions>> getProvisions(string c2_1, string c2_2, string tipo)
+        {
 
 
             using var connection = _connectionFactory.CreateConnection();
@@ -63,7 +65,8 @@ namespace Coopad.Administration.Api.Repositories
 
                 }
             }
-            else {
+            else
+            {
 
                 while (reader.Read())
                 {
@@ -84,13 +87,70 @@ namespace Coopad.Administration.Api.Repositories
 
             }
 
+            return result;
+        }
 
 
-                return result;
+
+
+        public async Task<List<ReporteCarteraLínea>> getCarteraLinea()
+        {
+            using var connection = _connectionFactory.CreateConnection();
+            connection.Open();
+
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "cob_cartera..sp_saldo_cca_linea_adminis";
+                command.CommandType = CommandType.StoredProcedure;
+
+                command.CommandTimeout = 300;
+
+                command.ExecuteNonQuery();
+            }
+
+            using var commandSelect = connection.CreateCommand();
+
+            commandSelect.CommandText = @"SELECT * FROM cob_cartera..ca_reporte_cartera_linea";
+
+            commandSelect.CommandType = CommandType.Text;
+
+            List<ReporteCarteraLínea> result = new List<ReporteCarteraLínea>();
+
+            using var reader = commandSelect.ExecuteReader();
+
+            while (reader.Read())
+            {
+                var item = new ReporteCarteraLínea
+                {
+                    cliente = reader["socio"]?.ToString()?.Trim() ?? "",
+                    nombre = reader["nombre"]?.ToString()?.Trim() ?? "",
+                    operacion = reader["operacion"]?.ToString()?.Trim() ?? "",
+                    sector = reader["sector"]?.ToString()?.Trim() ?? "",
+                    oficina = reader["oficina"]?.ToString()?.Trim() ?? "",
+                    estado = reader["descripcion"]?.ToString()?.Trim() ?? "",
+                    saldo_cap = reader["saldo_cap"] is null ? 0 : Convert.ToDecimal(reader["saldo_cap"]),
+                    saldo_cap_vig = reader["saldo_vig"] is null ? 0 : Convert.ToDecimal(reader["saldo_vig"]),
+                    saldo_cap_no_dev = reader["saldo_no_devenga"] is null ? 0 : Convert.ToDecimal(reader["saldo_no_devenga"]),
+                    saldo_cap_ven = reader["saldo_vencido"] is null ? 0 : Convert.ToDecimal(reader["saldo_vencido"]),
+                    saldo_cap_cas = reader["saldo_castigado"] is null ? 0 : Convert.ToDecimal(reader["saldo_castigado"]),
+                    saldo_cap_atrasado = reader["total_atrasado"] is null ? 0 : Convert.ToDecimal(reader["total_atrasado"]),
+                    dias_mora = reader["dias_mora"] is DBNull ? 0 : Convert.ToInt32(reader["dias_mora"]),
+                    fecha_desemblso = reader["fecha_desembolso"]?.ToString()?.Trim() ?? "",
+                    cuota_vencida = reader["cuota_vencida"] is null ? 0 : Convert.ToDecimal(reader["cuota_vencida"]),
+                    calificacion = reader["calificacion"]?.ToString()?.Trim() ?? "",
+
+                };
+
+                result.Add(item);
+            }
+
+            return result;
+
 
 
 
         }
+
 
     }
 }

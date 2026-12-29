@@ -285,6 +285,16 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Coopad.Administration.Api.Controllers.ProvisionsController",
+    "Method": "exportarCartera",
+    "RelativePath": "api/Provisions/exportar-cartera",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Coopad.Administration.Api.Controllers.SorteoController",
     "Method": "ObtenerNumeros",
     "RelativePath": "api/sorteo/numeros",

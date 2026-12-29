@@ -42,6 +42,20 @@ namespace Coopad.Administration.Api.Controllers
 
 
 
+        [HttpGet("exportar-cartera")]
+        public async Task<IActionResult> exportarCartera()
+        {
+            var archivo = await _service.exportarReporteCartera();
+
+            return File(
+                archivo,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                $"reporte_cartera_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"
+            );
+        }
+
+
+
 
 
 

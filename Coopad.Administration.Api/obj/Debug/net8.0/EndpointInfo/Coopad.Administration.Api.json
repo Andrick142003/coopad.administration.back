@@ -452,6 +452,18 @@
         }
       }
     },
+    "/api/Provisions/exportar-cartera": {
+      "get": {
+        "tags": [
+          "Provisions"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/sorteo/numeros": {
       "get": {
         "tags": [
@@ -654,6 +666,11 @@
             "type": "string",
             "nullable": true
           },
+          "saldoInicial": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
           "proyeccion": {
             "type": "number",
             "format": "double",
@@ -732,6 +749,11 @@
           },
           "tipo": {
             "type": "string",
+            "nullable": true
+          },
+          "saldoInicial": {
+            "type": "number",
+            "format": "double",
             "nullable": true
           },
           "proyeccion": {
@@ -830,6 +852,11 @@
           },
           "tipo": {
             "type": "string",
+            "nullable": true
+          },
+          "saldoInicial": {
+            "type": "number",
+            "format": "double",
             "nullable": true
           },
           "proyeccion": {

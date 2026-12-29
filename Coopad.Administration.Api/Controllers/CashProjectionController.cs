@@ -90,129 +90,97 @@ namespace Coopad.Administration.Api.Controllers
         [HttpGet]
         public async Task<ActionResult> getCashflow(int anio, int mes, int semana, string tipo)
         {
-            var projections = await _service.GetAllAsync(anio, mes, semana, tipo);
-
             var fechas = await _service.GetDatesCoreMovAsync(anio, mes, semana);
 
-            var depositosVista = projections
-                .FirstOrDefault(x => x.TipoSaldo == "depositos_vista");
+            var traeIngresos = tipo == "INGRESOS" || tipo == "CONSOLIDADO";
+            var traeEgresos = tipo == "EGRESOS" || tipo == "CONSOLIDADO";
 
-            var depositosPf = projections
-                .FirstOrDefault(x => x.TipoSaldo == "depositos_pf");
+            var ing = traeIngresos
+                ? await LoadDictionary(anio, mes, semana, "INGRESOS")
+                : new Dictionary<string, CashFlowProjectionResponse>();
 
-            var transferenciasSpi = projections
-                .FirstOrDefault(x => x.TipoSaldo == "transferencia_spi");
+            var egr = traeEgresos
+                ? await LoadDictionary(anio, mes, semana, "EGRESOS")
+                : new Dictionary<string, CashFlowProjectionResponse>();
 
-            var aporteSocios = projections
-                .FirstOrDefault(x => x.TipoSaldo == "aporte_socios");
+            decimal P(Dictionary<string, CashFlowProjectionResponse> d, string k) =>
+                d.TryGetValue(k, out var i) ? i.Proyeccion ?? 0m : 0m;
 
-            var pagoAgil = projections
-                .FirstOrDefault(x => x.TipoSaldo == "pago_agil");
+            decimal S(Dictionary<string, CashFlowProjectionResponse> d, string k) =>
+                d.TryGetValue(k, out var i) ? i.SaldoActual ?? 0m : 0m;
 
-            var cancelacion_inversiones = projections
-                .FirstOrDefault(x => x.TipoSaldo == "cancelacion_inversiones");
+            decimal SI(Dictionary<string, CashFlowProjectionResponse> d, string k) =>
+                d.TryGetValue(k, out var i) ? i.SaldoInicial ?? 0m : 0m;
 
-            var prestamos_externos = projections
-                .FirstOrDefault(x => x.TipoSaldo == "prestamos_externos");
+            var request = new CashFlowRequestDto
+            {
+                // ---------- INGRESOS (desde ing) 
+                ProyeccionDp = P(ing, "depositos_vista"),
+                ProyeccionPf = P(ing, "depositos_pf"),
+                ProyeccionSpi = P(ing, "transferencia_spi"),
+                ProyeccionSocios = P(ing, "aporte_socios"),
+                ProyeccionPa = P(ing, "pago_agil"),
+                ProyeccionCancelacionInversiones = P(ing, "cancelacion_inversiones"),
+                ProyeccionPrestamosExternos = P(ing, "prestamos_externos"),
+                ProyeccionRecuperacionCartera = P(ing, "recuperacion_cartera"),
 
+                SaldoCancelacionInversiones = S(ing, "cancelacion_inversiones"),
+                SaldoPrestamosExternos = S(ing, "prestamos_externos"),
+                SaldoRecuperacionCartera = S(ing, "recuperacion_cartera"),
 
-            var activacion_inversiones = projections
-                .FirstOrDefault(x => x.TipoSaldo == "activacion_inversiones");
+                SaldoInicialDp = SI(ing, "depositos_vista"),
+                SaldoInicialPf = SI(ing, "depositos_pf"),
+                SaldoInicialSpi = SI(ing, "transferencia_spi"),
+                SaldoInicialSocios = SI(ing, "aporte_socios"),
+                SaldoInicialPa = SI(ing, "pago_agil"),
+                SaldoInicialCancelacionInversiones = SI(ing, "cancelacion_inversiones"),
+                SaldoInicialPrestamosExternos = SI(ing, "prestamos_externos"),
+                SaldoInicialRecuperacionCartera = SI(ing, "recuperacion_cartera"),
 
-            var pagos_credito = projections
-                .FirstOrDefault(x => x.TipoSaldo == "pagos_credito");
+                // ---------- EGRESOS (desde egr) 
+                ProyeccionDpEgreso = P(egr, "depositos_vista"),
+                ProyeccionSpiEgreso = P(egr, "transferencia_spi"),
+                ProyeccionActivacionInversiones = P(egr, "activacion_inversiones"),
+                ProyeccionPagosCredito = P(egr, "pagos_credito"),
+                ProyeccionProveedores = P(egr, "pago_proveedores"),
+                ProyeccionCancelacionPf = P(egr, "cancelacion_pf"),
+                ProyeccionCancelacionAporteSocios = P(egr, "cancelacion_aporte_socios"),
+                ProyeccionColocacionCreditos = P(egr, "colocacion_creditos"),
 
-            var recuperacion_cartera = projections
-                .FirstOrDefault(x => x.TipoSaldo == "recuperacion_cartera");
+                SaldoActivacionInversiones = S(egr, "activacion_inversiones"),
+                SaldoPagosCredito = S(egr, "pagos_credito"),
+                SaldoProveedores = S(egr, "pago_proveedores"),
+                SaldoCancelacionPf = S(egr, "cancelacion_pf"),
+                SaldoCancelacionAporteSocios = S(egr, "cancelacion_aporte_socios"),
+                SaldoColocacionCreditos = S(egr, "colocacion_creditos"),
 
-            var proveedores = projections
-                .FirstOrDefault(x => x.TipoSaldo == "pago_proveedores");
+                SaldoInicialDpEgreso = SI(egr, "depositos_vista"),
+                SaldoInicialSpiEgreso = SI(egr, "transferencia_spi"),
+                SaldoInicialActivacionInversiones = SI(egr, "activacion_inversiones"),
+                SaldoInicialPagosCredito = SI(egr, "pagos_credito"),
+                SaldoInicialProveedores = SI(egr, "pago_proveedores"),
+                SaldoInicialCancelacionPf = SI(egr, "cancelacion_pf"),
+                SaldoInicialCancelacionAporteSocios = SI(egr, "cancelacion_aporte_socios"),
+                SaldoInicialColocacionCreditos = SI(egr, "colocacion_creditos"),
 
+                Tipo = tipo,
+                FechaInicio = fechas?.FechaInicio?.ToString("MM/dd/yyyy") ?? "01/01/1900",
+                FechaFin = fechas?.FechaFin?.ToString("MM/dd/yyyy") ?? "01/01/1900"
+            };
 
-            var cancelacion_pf = projections
-                .FirstOrDefault(x => x.TipoSaldo == "cancelacion_pf");
-
-
-            var cancelacion_aporte_socios = projections
-                .FirstOrDefault(x => x.TipoSaldo == "cancelacion_aporte_socios");
-
-
-            var colocacion_creditos = projections
-                .FirstOrDefault(x => x.TipoSaldo == "colocacion_creditos");
-
-
-
-
-            var proyeccion_dp = depositosVista?.Proyeccion ?? 0;
-            var proyeccion_pf = depositosPf?.Proyeccion ?? 0;
-            var proyeccion_spi = transferenciasSpi?.Proyeccion ?? 0;
-            var proyeccion_socios = aporteSocios?.Proyeccion ?? 0;
-            var proyeccion_pa = pagoAgil?.Proyeccion ?? 0;
-
-            var proyeccion_cancelacion_inversiones = cancelacion_inversiones?.Proyeccion ?? 0;
-            var proyeccion_prestamos_externos = prestamos_externos?.Proyeccion ?? 0;
-            var proyeccion_activasion_inversiones = activacion_inversiones?.Proyeccion ?? 0;
-            var proyeccion_pagos_credito = pagos_credito?.Proyeccion ?? 0;
-            var proyeccion_recuperacion_cartera = recuperacion_cartera?.Proyeccion ?? 0;
-            var proyeccion_proveedores = proveedores?.Proyeccion ?? 0;
-            var proyeccion_cancelacion_pf = cancelacion_pf?.Proyeccion ?? 0;
-            var proyeccion_cancelacion_aporte_socios = cancelacion_aporte_socios?.Proyeccion ?? 0;
-            var proyeccion_colocacion_creditos = colocacion_creditos?.Proyeccion ?? 0;
-
-
-            var saldo_cancelacion_inversiones = cancelacion_inversiones?.SaldoActual ?? 0;
-            var saldo_prestamos_externos = prestamos_externos?.SaldoActual ?? 0;
-            var saldo_activasion_inversiones = activacion_inversiones?.SaldoActual ?? 0;
-            var saldo_pagos_credito = pagos_credito?.SaldoActual ?? 0;
-            var saldo_recuperacion_cartera = recuperacion_cartera?.SaldoActual ?? 0;
-            var saldo_proveedores = proveedores?.SaldoActual ?? 0;
-            var saldo_cancelacion_pf = cancelacion_pf?.SaldoActual ?? 0;
-            var saldo_cancelacion_aporte_socios = cancelacion_aporte_socios?.SaldoActual ?? 0;
-            var saldo_colocacion_creditos = colocacion_creditos?.SaldoActual ?? 0;
-
-
-
-
-            var fecha_inicio = fechas?.FechaInicio?
-                .ToString("MM/dd/yyyy") ?? "01/01/1900";
-
-            var fecha_fin = fechas?.FechaFin?
-                .ToString("MM/dd/yyyy") ?? "01/01/1900";
-
-            var cash_flow_async = await _service.GetCashFlowSp(
-                proyeccion_dp,
-                proyeccion_pf,
-                proyeccion_spi,
-                proyeccion_socios,
-                proyeccion_pa,
-                proyeccion_cancelacion_inversiones,
-                proyeccion_prestamos_externos,
-                proyeccion_activasion_inversiones,
-                proyeccion_pagos_credito,
-                proyeccion_recuperacion_cartera,
-                proyeccion_proveedores,
-                proyeccion_cancelacion_pf,
-                proyeccion_cancelacion_aporte_socios,
-                proyeccion_colocacion_creditos,
-                saldo_cancelacion_inversiones,
-                saldo_prestamos_externos,
-                saldo_activasion_inversiones,
-                saldo_pagos_credito,
-                saldo_recuperacion_cartera,
-                saldo_proveedores,
-                saldo_cancelacion_pf,
-                saldo_cancelacion_aporte_socios,
-                saldo_colocacion_creditos,
-
-                tipo,
-                fecha_inicio,
-                fecha_fin
-            );
-
-            return Ok(cash_flow_async);
+            var cashFlow = await _service.GetCashFlowSp(request);
+            return Ok(cashFlow);
         }
 
+        private async Task<Dictionary<string, CashFlowProjectionResponse>> LoadDictionary(
+            int anio, int mes, int semana, string tipo)
+        {
+            var list = await _service.GetAllAsync(anio, mes, semana, tipo);
 
+            return list
+                .GroupBy(x => x.TipoSaldo)
+                .ToDictionary(g => g.Key, g => g.First());
+        }
 
 
 

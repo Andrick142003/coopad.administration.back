@@ -302,3 +302,11 @@ C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administr
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.DirectoryServices.Protocols.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\ClosedXML.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\ClosedXML.Parser.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\ExcelNumberFormat.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\RBush.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\SixLabors.Fonts.dll
+C:\Users\aquirolam\Desktop\DesarrollosWeb\Coopad.Administration\Coopad.Administration.Api\bin\Debug\net8.0\System.IO.Packaging.dll

@@ -51,6 +51,10 @@ namespace Coopad.Administration.Api.Migrations
                     b.Property<decimal?>("SaldoActual")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<decimal?>("SaldoInicial")
+                        .IsRequired()
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<int?>("Semana")
                         .IsRequired()
                         .HasColumnType("int");
@@ -188,6 +192,32 @@ namespace Coopad.Administration.Api.Migrations
                     b.HasIndex("PermissionId");
 
                     b.ToTable("RolePermissions", (string)null);
+                });
+
+            modelBuilder.Entity("Coopad.Administration.Api.Models.SorteoNumero", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Estado")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Numero")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("char(1)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Numero")
+                        .IsUnique();
+
+                    b.ToTable("SorteoNumeros", "dbo");
                 });
 
             modelBuilder.Entity("Coopad.Administration.Api.Models.User", b =>

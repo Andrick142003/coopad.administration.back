@@ -16,6 +16,7 @@
 
         public string Tipo { get; set; } = string.Empty;
 
+        public decimal? SaldoInicial { get; set; }
         public decimal Proyeccion { get; set; }
     }
 }
